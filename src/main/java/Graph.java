@@ -1,10 +1,9 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 /**
  * AI disclosure: the initial version of this file was generated with Claude Sonnet 5.5
  */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * An undirected graph implemented as an adjacency list.
@@ -32,6 +31,27 @@ public class Graph {
         }
     }
 
+    private void checkVertex(int vertex) {
+        if (vertex < 0 || vertex >= size) {
+            throw new IndexOutOfBoundsException(
+                    "Vertex " + vertex + " is out of range [0, " + (size - 1) + "]");
+        }
+    }
+
+    /**
+     * Adds a directed edge from one vertex to another.
+     * Only the source vertex's list is updated.
+     *
+     * @param from the source vertex
+     * @param to   the destination vertex
+     * @throws IndexOutOfBoundsException if either vertex is outside 0..size-1
+     */
+    public void addDirectedEdge(int from, int to) {
+        checkVertex(from);
+        checkVertex(to);
+        adjacencyList.get(from).add(to);
+    }
+
     /**
      * Adds an undirected edge between two vertices.
      *
@@ -40,11 +60,9 @@ public class Graph {
      * @throws IndexOutOfBoundsException if either vertex is outside 0..size-1
      */
     public void addEdge(int u, int v) {
-        checkVertex(u);
-        checkVertex(v);
-        adjacencyList.get(u).add(v);
+        addDirectedEdge(u,v);
         if (u != v) { // avoid listing a self-loop twice
-            adjacencyList.get(v).add(u);
+            addDirectedEdge(v,u);
         }
     }
 
@@ -57,13 +75,6 @@ public class Graph {
     /** Returns the number of vertices in the graph. */
     public int size() {
         return size;
-    }
-
-    private void checkVertex(int vertex) {
-        if (vertex < 0 || vertex >= size) {
-            throw new IndexOutOfBoundsException(
-                    "Vertex " + vertex + " is out of range [0, " + (size - 1) + "]");
-        }
     }
 
     @Override
