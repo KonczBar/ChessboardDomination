@@ -45,8 +45,12 @@ public class Graph {
      * @param from the source vertex
      * @param to   the destination vertex
      * @throws IndexOutOfBoundsException if either vertex is outside 0..size-1
+     * @throws IllegalArgumentException if from equals to (loops not allowed)
      */
     public void addDirectedEdge(int from, int to) {
+        if (from == to) {
+            throw new IllegalArgumentException("Cannot add edge from " + from + " to " + to);
+        }
         checkVertex(from);
         checkVertex(to);
         adjacencyList.get(from).add(to);
@@ -61,9 +65,7 @@ public class Graph {
      */
     public void addEdge(int u, int v) {
         addDirectedEdge(u,v);
-        if (u != v) { // avoid listing a self-loop twice
-            addDirectedEdge(v,u);
-        }
+        addDirectedEdge(v,u);
     }
 
     /** Returns an unmodifiable view of the neighbors of the given vertex. */
